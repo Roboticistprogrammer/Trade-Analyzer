@@ -79,4 +79,20 @@ venv.bak/
 .env
 
 # data folder should not be tracked
-data/
+data/*
+!data/.gitkeep
+
+# secrets (the example file stays tracked)
+.env.*
+!.env.example
+
+# logs folder contents (folder itself stays)
+logs/*
+!logs/.gitkeep
+
+# virtual environments, caches, notebooks, built output
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/

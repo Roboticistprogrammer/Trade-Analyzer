@@ -9,3 +9,10 @@ jupyterlab
 httpx
 streamlit
 python-multipart
+
+# trading system
+ccxt
+numpy
+matplotlib
+pyyaml
+pytest

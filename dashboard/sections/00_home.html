@@ -1,0 +1,22 @@
+<section id="home">
+  <header class="hero">
+    <h1>{{PROJECT}} <span class="badge">paper trading only</span></h1>
+    <p>{{TODAY}} &middot; daily bars &middot; spot USDT pairs</p>
+  </header>
+
+  <div class="panel">
+    <h2>My settings</h2>
+    <p class="sub">Read from CLAUDE.md every time the dashboard is built. Hover a row for the full line.</p>
+    <table><tbody>
+{{SETTINGS_ROWS}}
+    </tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>Study tickers</h2>
+    <p class="sub">{{TICKER_COUNT}} coins against USDT, plus the cash ticker.</p>
+    <table><tbody>
+{{TICKER_ROWS}}
+    </tbody></table>
+  </div>
+</section>
