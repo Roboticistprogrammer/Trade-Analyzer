@@ -1,0 +1,43 @@
+{
+  "cost_per_side": 0.001,
+  "checks": [
+    {
+      "name": "planted edge",
+      "seed": 7,
+      "pass_range": [
+        0.006,
+        0.012
+      ],
+      "result": 0.007421710093997283,
+      "trades": 156,
+      "passed": true
+    },
+    {
+      "name": "pure noise",
+      "seed": 8,
+      "pass_range": [
+        -0.004,
+        0.002
+      ],
+      "result": -0.0019882916173733787,
+      "trades": 140,
+      "passed": true
+    },
+    {
+      "name": "cheating signal",
+      "pass_range": "must be stopped",
+      "result": "signal uses future data",
+      "passed": true
+    },
+    {
+      "name": "real trend switch",
+      "pass_range": "must get through",
+      "result": "30 random days matched",
+      "engine": "BTC/USDT",
+      "safe": "USDT",
+      "line_length": 200,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

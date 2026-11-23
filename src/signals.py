@@ -96,3 +96,32 @@ def profit_factor(trade_returns: pd.Series) -> float:
     losses = -trade_returns[trade_returns < 0].sum()
     return float(wins / losses) if losses > 0 else float("inf")
 
+
+# --------------------------------------------------------------------------
+# The trend switch (the core). Used by the backtest and, later, the bot.
+# --------------------------------------------------------------------------
+def trend_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, line_length: int = 200) -> pd.Series:
+    """At each close: hold the engine if it closes above its line, otherwise hold the safe asset.
+
+    Returns the ticker to hold after each close; the backtest trades it at the next open.
+    While the line is not ready the engine is not above it, so the safe asset is held.
+    """
+    close = bars[engine]["close"]
+    above = close > sma(close, line_length)
+    return pd.Series(np.where(above, engine, safe), index=close.index, dtype=object)
+
+
+def core_signal(engine: str, safe: str, line_length: int = 200):
+    """A signal(bars) function for src/backtest.py. engine, safe and line_length are settings."""
+    def signal(bars):
+        return trend_switch(bars, engine, safe, line_length)
+    return signal
+
+
+def load_core(path=None) -> dict:
+    """Read the core (engine, safe asset, line length) from config/system.yaml."""
+    import yaml
+    from src.settings import ROOT
+    cfg = yaml.safe_load((path or ROOT / "config" / "system.yaml").read_text())
+    core = cfg["core"] if "core" in cfg else cfg
+    return {"engine": core["engine"], "safe": core["safe"], "line_length": int(core["line_length"])}

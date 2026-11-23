@@ -1,0 +1,223 @@
+"""backtest.py - the backtester and its look-ahead guard.
+
+Backtest rules (every run follows these):
+- A signal is worked out at a bar's CLOSE and traded at the NEXT bar's OPEN.
+- Long only, no leverage, no shorting. One asset held at a time (or cash).
+- Cost: `cost` (a fraction of the traded value) on every buy and every sell.
+- Idle money sits in the cash ticker and earns nothing.
+- Equity is marked at each close. Money out is only counted once sold.
+- Trades still open on the last bar are in the equity but not in the trade list.
+
+Two kinds of signal, told apart by what they return:
+- bool Series (a "flag" on a close): buy at the next open, sell at the open
+  after that. Every flag is its own trade, even when two touch.
+- Series of tickers (what to hold after each close): switch at the next open.
+
+Look-ahead guard: the first time a signal is used, 30 random days (seed 7) are
+re-worked using only the data up to that day and compared with the value worked
+out from all the data. Any difference stops the run with "signal uses future
+data". A signal that passed is not checked again unless its code changes.
+"""
+from __future__ import annotations
+
+import hashlib
+import inspect
+import json
+import sys
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+from src.settings import ROOT
+from src.signals import max_drawdown, profit_factor, return_per_year
+
+GUARD_CACHE = ROOT / "logs" / "lookahead_guard.json"
+
+
+class SignalUsesFutureData(Exception):
+    """Raised by the guard."""
+
+
+@dataclass
+class Result:
+    equity: pd.Series
+    trades: pd.DataFrame
+    report: dict
+
+
+# ---------------------------------------------------------------- guard ----
+def _cell(v) -> str:
+    if isinstance(v, (str, int, float, bool, type(None))):
+        return repr(v)
+    if isinstance(v, (pd.Series, pd.DataFrame, np.ndarray)):
+        return hashlib.sha256(pd.util.hash_array(np.asarray(v).ravel().astype(str))).hexdigest()
+    return type(v).__name__
+
+
+def fingerprint(signal) -> str:
+    """Hash of everything that defines the signal's code (its own, plus its module)."""
+    parts = []
+    try:
+        parts.append(inspect.getsource(sys.modules[signal.__module__]))
+    except (OSError, TypeError, KeyError):
+        pass
+    code = getattr(signal, "__code__", None)
+    if code is not None:
+        parts += [code.co_code.hex(), repr(code.co_consts), repr(code.co_names)]
+    for cell in getattr(signal, "__closure__", None) or ():
+        try:
+            parts.append(_cell(cell.cell_contents))
+        except ValueError:
+            pass
+    return hashlib.sha256("\x00".join(parts).encode()).hexdigest()
+
+
+def _cut(bars, date):
+    if isinstance(bars, dict):
+        return {k: v.loc[:date] for k, v in bars.items()}
+    return bars.loc[:date]
+
+
+def _same(a, b) -> bool:
+    na = a is None or (isinstance(a, float) and np.isnan(a))
+    nb = b is None or (isinstance(b, float) and np.isnan(b))
+    return (na and nb) if (na or nb) else bool(a == b)
+
+
+def lookahead_guard(signal, bars, *, seed: int = 7, n_days: int = 30, cache=GUARD_CACHE, label: str = "") -> str:
+    """Returns 'checked' or 'cached'; raises SignalUsesFutureData('signal uses future data')."""
+    key = fingerprint(signal)
+    try:
+        known = json.loads(cache.read_text())
+    except (OSError, ValueError):
+        known = {}
+    if key in known:
+        return "cached"
+    full = signal(bars)
+    days = np.random.default_rng(seed).choice(len(full), size=min(n_days, len(full)), replace=False)
+    for d in sorted(days):
+        date = full.index[d]
+        part = signal(_cut(bars, date))
+        if len(part) == 0 or not _same(part.iloc[-1], full.iloc[d]):
+            raise SignalUsesFutureData("signal uses future data")
+    known[key] = {"label": label, "seed": seed, "days": int(len(days))}
+    cache.parent.mkdir(exist_ok=True)
+    cache.write_text(json.dumps(known, indent=1))
+    return "checked"
+
+
+# ------------------------------------------------------------ simulation ----
+def _report(equity, trades, start_money, bars_per_year, fees, in_market) -> dict:
+    r = equity.pct_change()
+    r.iloc[0] = equity.iloc[0] / start_money - 1
+    rpy, dd = return_per_year(r, bars_per_year), max_drawdown(r)
+    t = trades
+    return dict(
+        start_equity=start_money, end_equity=float(equity.iloc[-1]),
+        total_return=float(equity.iloc[-1] / start_money - 1),
+        return_per_year=rpy, max_drawdown=dd, return_per_drawdown=rpy / dd if dd else float("nan"),
+        profit_factor=profit_factor(t["pnl"]) if len(t) else float("nan"),
+        trades=int(len(t)), win_rate=float((t["ret"] > 0).mean()) if len(t) else float("nan"),
+        avg_trade=float(t["ret"].mean()) if len(t) else float("nan"),
+        fees_paid=float(fees), bars=int(len(equity)), exposure=float(np.mean(in_market)),
+    )
+
+
+def _run_flags(df, flags, cost, start_money, bars_per_year) -> Result:
+    o, c, f = df["open"].to_numpy(), df["close"].to_numpy(), flags.to_numpy(dtype=bool)
+    n = len(df)
+    cash, units, spent, entry_i, fees = float(start_money), 0.0, 0.0, 0, 0.0
+    equity, held, trades = np.empty(n), np.zeros(n, dtype=bool), []
+    for i in range(n):
+        if units > 0:                                   # sell at this open
+            gross = units * o[i]
+            fee = gross * cost
+            cash, fees, units = gross - fee, fees + fee, 0.0
+            trades.append(dict(ticker="asset", entry_date=df.index[entry_i], exit_date=df.index[i],
+                               entry_price=o[entry_i], exit_price=o[i], spent=spent,
+                               pnl=cash - spent, ret=cash / spent - 1))
+        if i > 0 and f[i - 1]:                          # buy at this open
+            fee = cash * cost
+            spent, units, fees, cash, entry_i = cash, (cash - fee) / o[i], fees + fee, 0.0, i
+        equity[i] = cash + units * c[i]
+        held[i] = units > 0
+    eq = pd.Series(equity, index=df.index, name="equity")
+    t = pd.DataFrame(trades)
+    return Result(eq, t, _report(eq, t, start_money, bars_per_year, fees, held))
+
+
+def _run_holdings(bars, target, cost, start_money, bars_per_year, cash_ticker) -> Result:
+    names = [k for k in bars]
+    idx = bars[names[0]].index
+    for k in names[1:]:
+        idx = idx.intersection(bars[k].index)
+    o = {k: bars[k]["open"].reindex(idx).to_numpy() for k in names}
+    c = {k: bars[k]["close"].reindex(idx).to_numpy() for k in names}
+    tgt = target.reindex(idx).to_numpy(dtype=object)
+    n = len(idx)
+    held, cash, units, spent, entry_i, fees = cash_ticker, float(start_money), 0.0, 0.0, 0, 0.0
+    equity, in_mkt, trades = np.empty(n), np.zeros(n, dtype=bool), []
+    for i in range(n):
+        want = tgt[i - 1] if i > 0 else cash_ticker
+        if want is None or (isinstance(want, float) and np.isnan(want)):
+            want = cash_ticker
+        if want != held:
+            if held != cash_ticker:                     # sell what we hold
+                gross = units * o[held][i]
+                fee = gross * cost
+                cash, fees, units = gross - fee, fees + fee, 0.0
+                trades.append(dict(ticker=held, entry_date=idx[entry_i], exit_date=idx[i],
+                                   entry_price=o[held][entry_i], exit_price=o[held][i], spent=spent,
+                                   pnl=cash - spent, ret=cash / spent - 1))
+            if want != cash_ticker:                     # buy the new one
+                fee = cash * cost
+                spent, units, fees, cash, entry_i = cash, (cash - fee) / o[want][i], fees + fee, 0.0, i
+            held = want
+        equity[i] = cash + (units * c[held][i] if held != cash_ticker else 0.0)
+        in_mkt[i] = held != cash_ticker
+    eq = pd.Series(equity, index=idx, name="equity")
+    t = pd.DataFrame(trades)
+    return Result(eq, t, _report(eq, t, start_money, bars_per_year, fees, in_mkt))
+
+
+def backtest(bars, signal, *, cost: float, start_money: float, bars_per_year: int,
+             cash_ticker: str | None = None, guard: bool = True, label: str = "") -> Result:
+    """bars: a DataFrame (flag signals) or {ticker: DataFrame} (holding signals)."""
+    if guard:
+        lookahead_guard(signal, bars, label=label)
+    sig = signal(bars)
+    if sig.dtype == bool:
+        return _run_flags(bars, sig, cost, start_money, bars_per_year)
+    return _run_holdings(bars, sig, cost, start_money, bars_per_year, cash_ticker)
+
+
+# ------------------------------------------------------------- fake data ----
+def fake_bars(seed: int, n: int = 1500) -> tuple[pd.DataFrame, pd.Series]:
+    """1,500 days of fake bars plus random flags. Draw order matters: open moves, close moves, flags."""
+    rng = np.random.default_rng(seed)
+    open_moves = rng.normal(0, 0.005, n)
+    close_moves = rng.normal(0, 0.008, n)
+    flags = rng.random(n) < 0.10
+    o, c, prev = np.empty(n), np.empty(n), 100.0
+    for i in range(n):
+        o[i] = prev * (1 + open_moves[i])
+        c[i] = o[i] * (1 + close_moves[i])
+        prev = c[i]
+    idx = pd.date_range("2020-01-01", periods=n, freq="D", name="date")
+    df = pd.DataFrame({"open": o, "high": np.maximum(o, c) * 1.002, "low": np.minimum(o, c) * 0.998,
+                       "close": c, "volume": 1.0}, index=idx)
+    return df, pd.Series(flags, index=idx)
+
+
+def plant_edge(df: pd.DataFrame, flags: pd.Series, pct: float = 0.01) -> pd.DataFrame:
+    """After every flagged close on day t, multiply every price from the open of day t+2 onward by 1+pct."""
+    n = len(df)
+    starts = np.flatnonzero(flags.to_numpy()) + 2
+    bump = np.zeros(n + 1)
+    np.add.at(bump, starts[starts < n], 1)
+    mult = (1 + pct) ** np.cumsum(bump)[:n]
+    out = df.copy()
+    for col in ("open", "high", "low", "close"):
+        out[col] = out[col].to_numpy() * mult
+    return out
