@@ -9,3 +9,23 @@ P3,neighbor: 200-day EMA,True,2026-11-16
 P3,neighbor: 50/200 cross,True,2026-11-16
 P3,locked test: core,False,2026-11-16
 P3,cost check: core at double cost,False,2026-11-16
+P4,sleeve: BTC/USDT dip-buy,False,2026-11-16
+P4,sleeve: BTC/USDT breakout,False,2026-11-16
+P4,sleeve: ETH/USDT dip-buy,False,2026-11-16
+P4,sleeve: ETH/USDT breakout,True,2026-11-16
+P4,sleeve: XRP/USDT dip-buy,False,2026-11-16
+P4,sleeve: XRP/USDT breakout,False,2026-11-16
+P4,sleeve: SOL/USDT dip-buy,False,2026-11-16
+P4,sleeve: SOL/USDT breakout,False,2026-11-16
+P4,sleeve: DOT/USDT dip-buy,False,2026-11-16
+P4,sleeve: DOT/USDT breakout,False,2026-11-16
+P4,sleeve: XLM/USDT dip-buy,False,2026-11-16
+P4,sleeve: XLM/USDT breakout,False,2026-11-16
+P4,sleeve: LINK/USDT dip-buy,False,2026-11-16
+P4,sleeve: LINK/USDT breakout,False,2026-11-16
+P4,sleeve: ADA/USDT dip-buy,False,2026-11-16
+P4,sleeve: ADA/USDT breakout,False,2026-11-16
+P4,sleeve: LTC/USDT dip-buy,False,2026-11-16
+P4,sleeve: LTC/USDT breakout,False,2026-11-16
+P4,sleeve: AVAX/USDT dip-buy,False,2026-11-16
+P4,sleeve: AVAX/USDT breakout,False,2026-11-16

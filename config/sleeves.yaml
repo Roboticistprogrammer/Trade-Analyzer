@@ -1,0 +1,20 @@
+# Every number the two sleeve families use. src/signals.py reads this; nothing is hardcoded there.
+dip_buy:                  # for tickers that SNAP BACK
+  rsi_period: 2
+  rsi_below: 10           # buy at the next open after a close with RSI(2) below this ...
+  line_length: 200        # ... while the close is above its N-day line
+  exit_sma: 5             # sell at the next open after a close above the N-day simple average
+  max_hold: 10            # ... or after the Nth close in the trade, whichever comes first
+  stop_pct: 0.08          # stop held at the broker this far below the entry price (counts from the entry day)
+breakout:                 # for tickers that KEEP GOING
+  entry_lookback: 50      # buy at the next open after a close that is the highest of the last N days (counting that day)
+  line_length: 200        # ... while above its N-day line
+  exit_lookback: 20       # sell at the next open after a close that is the lowest of the last N days (counting that day)
+  stop_pct: 0.10          # ... or after a close below its line. Stop held at the broker, counts from the entry day
+neighbors:                # change ONE setting at a time, everything else stays at the values above
+  dip_buy:
+    rsi_below: [5, 15]
+    exit_sma: [3, 10]
+  breakout:
+    entry_lookback: [20, 100]
+    exit_lookback: [10, 50]

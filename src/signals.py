@@ -138,3 +138,51 @@ def load_core(path=None) -> dict:
     return {"engine": core["engine"], "safe": core["safe"],
             "line_length": int(core.get("line_days", core.get("line_length")))}
 
+
+# --------------------------------------------------------------------------
+# Sleeve families. Every number is a setting (config/sleeves.yaml).
+# A sleeve signal returns, per close, a code: "E" = entry condition true, "X" = exit condition
+# true, "EX" = both, "" = neither. The backtest decides what to do with them (entries only when
+# flat, exits only when in a trade; the time stop and the broker stop live in the simulator).
+# --------------------------------------------------------------------------
+def sleeve_params(path=None) -> dict:
+    import yaml
+    from src.settings import ROOT
+    return yaml.safe_load((path or ROOT / "config" / "sleeves.yaml").read_text())
+
+
+def _codes(entry: pd.Series, exit_: pd.Series) -> pd.Series:
+    arr = np.select([entry & exit_, entry, exit_], ["EX", "E", "X"], default="")
+    return pd.Series(arr, index=entry.index, dtype=object)
+
+
+def dip_buy_signal(rsi_below: float, line_length: int, exit_sma: int, rsi_period: int = 2, **_unused):
+    """DIP-BUY (tickers that SNAP BACK): enter after RSI(rsi_period) < rsi_below while above the line;
+    exit after a close above the exit_sma-day simple average."""
+    def signal(bars):
+        close = bars["close"]
+        entry = (rsi(close, rsi_period) < rsi_below) & (close > sma(close, line_length))
+        exit_ = close > sma(close, exit_sma)
+        return _codes(entry, exit_)
+    return signal
+
+
+def breakout_signal(entry_lookback: int, exit_lookback: int, line_length: int, **_unused):
+    """BREAKOUT (tickers that KEEP GOING): enter on the highest close of the last entry_lookback days
+    (counting that day) while above the line; exit on the lowest close of the last exit_lookback days
+    (counting that day) or a close below the line."""
+    def signal(bars):
+        close = bars["close"]
+        line = sma(close, line_length)
+        entry = (close >= close.rolling(entry_lookback, min_periods=entry_lookback).max()) & (close > line)
+        exit_ = (close <= close.rolling(exit_lookback, min_periods=exit_lookback).min()) | (close < line)
+        return _codes(entry, exit_)
+    return signal
+
+
+SLEEVE_FAMILIES = {"dip_buy": dip_buy_signal, "breakout": breakout_signal}
+
+
+def sleeve_signal(family: str, params: dict):
+    """signal(bars) for a family from its settings dict (extra keys such as stop_pct are ignored)."""
+    return SLEEVE_FAMILIES[family](**params)

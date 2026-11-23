@@ -1,0 +1,9 @@
+# Windows and minimums for src/gates.py, so Prompts 4b/4c, /backtest and the quarterly re-pick use the same gates.
+min_trades:               # on the training window
+  dip_buy: 15
+  breakout: 6
+min_profit_factor: 1.3    # on the training window
+neighbors_must_be_profitable: true
+locked_test:
+  must_be_profitable: true
+  max_drawdown_multiple: 2.0   # test max drawdown no deeper than this times the training max drawdown

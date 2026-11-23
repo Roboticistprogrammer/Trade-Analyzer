@@ -1,0 +1,990 @@
+{
+  "window": {
+    "train": [
+      "2021-01-01",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-01",
+      "2026-11-12"
+    ]
+  },
+  "cost_per_side": 0.001,
+  "params": {
+    "dip_buy": {
+      "rsi_period": 2,
+      "rsi_below": 10,
+      "line_length": 200,
+      "exit_sma": 5,
+      "max_hold": 10,
+      "stop_pct": 0.08
+    },
+    "breakout": {
+      "entry_lookback": 50,
+      "line_length": 200,
+      "exit_lookback": 20,
+      "stop_pct": 0.1
+    },
+    "neighbors": {
+      "dip_buy": {
+        "rsi_below": [
+          5,
+          15
+        ],
+        "exit_sma": [
+          3,
+          10
+        ]
+      },
+      "breakout": {
+        "entry_lookback": [
+          20,
+          100
+        ],
+        "exit_lookback": [
+          10,
+          50
+        ]
+      }
+    }
+  },
+  "gate_params": {
+    "min_trades": {
+      "dip_buy": 15,
+      "breakout": 6
+    },
+    "min_profit_factor": 1.3,
+    "neighbors_must_be_profitable": true,
+    "locked_must_be_profitable": true,
+    "max_dd_multiple": 2.0
+  },
+  "guard": {
+    "dip_buy": "cached",
+    "breakout": "cached"
+  },
+  "labels": {
+    "BTC/USDT": {
+      "KEEPS GOING": true,
+      "SNAPS BACK": true,
+      "kg_edge": 0.012786467145788783,
+      "kg_events": 24,
+      "sb_edge": 0.002476293997745152,
+      "sb_events": 43
+    },
+    "ETH/USDT": {
+      "KEEPS GOING": true,
+      "SNAPS BACK": false,
+      "kg_edge": 0.07890470478369306,
+      "kg_events": 22,
+      "sb_edge": -0.014361185833097506,
+      "sb_events": 36
+    },
+    "XRP/USDT": {
+      "KEEPS GOING": true,
+      "SNAPS BACK": false,
+      "kg_edge": 0.123565966476394,
+      "kg_events": 16,
+      "sb_edge": -0.0032012273754891147,
+      "sb_events": 27
+    },
+    "SOL/USDT": {
+      "KEEPS GOING": true,
+      "SNAPS BACK": false,
+      "kg_edge": 0.10938627535211627,
+      "kg_events": 18,
+      "sb_edge": -0.014098962883409694,
+      "sb_events": 35
+    },
+    "DOT/USDT": {
+      "KEEPS GOING": false,
+      "SNAPS BACK": false,
+      "kg_edge": -0.03458270797420406,
+      "kg_events": 15,
+      "sb_edge": -0.0038335808803876712,
+      "sb_events": 20
+    },
+    "XLM/USDT": {
+      "KEEPS GOING": true,
+      "SNAPS BACK": true,
+      "kg_edge": 0.1257153402415474,
+      "kg_events": 14,
+      "sb_edge": 0.02760516436524886,
+      "sb_events": 24
+    },
+    "LINK/USDT": {
+      "KEEPS GOING": false,
+      "SNAPS BACK": false,
+      "kg_edge": -0.03153228302884329,
+      "kg_events": 21,
+      "sb_edge": -0.05404602832101642,
+      "sb_events": 17
+    },
+    "ADA/USDT": {
+      "KEEPS GOING": true,
+      "SNAPS BACK": true,
+      "kg_edge": 0.27563405998646634,
+      "kg_events": 16,
+      "sb_edge": 0.011881708235965887,
+      "sb_events": 32
+    },
+    "LTC/USDT": {
+      "KEEPS GOING": false,
+      "SNAPS BACK": false,
+      "kg_edge": -0.05042545950047395,
+      "kg_events": 18,
+      "sb_edge": -0.026203499790412404,
+      "sb_events": 27
+    },
+    "AVAX/USDT": {
+      "KEEPS GOING": true,
+      "SNAPS BACK": false,
+      "kg_edge": 0.08091989786552935,
+      "kg_events": 14,
+      "sb_edge": -0.01371366602228678,
+      "sb_events": 25
+    }
+  },
+  "funnel": [
+    [
+      "candidates",
+      20
+    ],
+    [
+      "fits",
+      10
+    ],
+    [
+      "profitable",
+      9
+    ],
+    [
+      "enough_trades",
+      9
+    ],
+    [
+      "profit_factor",
+      7
+    ],
+    [
+      "neighbors",
+      6
+    ],
+    [
+      "locked_test",
+      1
+    ]
+  ],
+  "neighbor_runs": 28,
+  "candidates": [
+    {
+      "ticker": "BTC/USDT",
+      "family": "dip_buy",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 112409.33567518317,
+        "total_return": 0.12409335675183164,
+        "return_per_year": 0.029655401736732978,
+        "max_drawdown": 0.4207672801693002,
+        "return_per_drawdown": 0.07047934365238859,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 48,
+        "win_rate": 0.6458333333333334,
+        "avg_win": 0.03951544378663247,
+        "avg_loss": -0.06064174266639896,
+        "profit_factor": 1.1146558215960434,
+        "avg_trade": 0.004043106917850502,
+        "avg_bars_held": 2.6875,
+        "stops": 12
+      },
+      "stopped_at": "profit_factor"
+    },
+    {
+      "ticker": "BTC/USDT",
+      "family": "breakout",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 322436.113484738,
+        "total_return": 2.22436113484738,
+        "return_per_year": 0.339750465901429,
+        "max_drawdown": 0.31804385128023366,
+        "return_per_drawdown": 1.0682503828758798,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 15,
+        "win_rate": 0.5333333333333333,
+        "avg_win": 0.2222092541522603,
+        "avg_loss": -0.05080946644137942,
+        "profit_factor": 5.61374833357653,
+        "avg_trade": 0.09480051787522843,
+        "avg_bars_held": 32.93333333333333,
+        "stops": 1
+      },
+      "stopped_at": "locked_test",
+      "neighbors": [
+        {
+          "name": "entry_lookback = 20",
+          "total_return": 2.6350384384624004,
+          "return_per_year": 0.38048388099282926,
+          "trades": 21,
+          "max_drawdown": 0.3694138693518279
+        },
+        {
+          "name": "entry_lookback = 100",
+          "total_return": 1.7122188995393457,
+          "return_per_year": 0.28308975062761044,
+          "trades": 11,
+          "max_drawdown": 0.266937639630136
+        },
+        {
+          "name": "exit_lookback = 10",
+          "total_return": 1.1542739713669428,
+          "return_per_year": 0.21134597483071826,
+          "trades": 21,
+          "max_drawdown": 0.496362005248466
+        },
+        {
+          "name": "exit_lookback = 50",
+          "total_return": 2.312043842641007,
+          "return_per_year": 0.3487610714935132,
+          "trades": 12,
+          "max_drawdown": 0.39982365564498085
+        }
+      ],
+      "test": {
+        "start_equity": 322436.113484738,
+        "end_equity": 272254.5536370284,
+        "total_return": -0.1556325664187268,
+        "return_per_year": -0.08668078114612154,
+        "max_drawdown": 0.24102006385899538,
+        "return_per_drawdown": -0.35964135001156017,
+        "bars": 681,
+        "makes_money": false,
+        "trades": 7,
+        "win_rate": 0.2857142857142857,
+        "avg_win": 0.09313566570287357,
+        "avg_loss": -0.06640477413305357,
+        "profit_factor": 0.5049060113581684,
+        "avg_trade": -0.02082179132278867,
+        "avg_bars_held": 19.714285714285715,
+        "stops": 2
+      }
+    },
+    {
+      "ticker": "ETH/USDT",
+      "family": "dip_buy",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 77316.565220669,
+        "total_return": -0.22683434779331002,
+        "return_per_year": -0.06224960362502918,
+        "max_drawdown": 0.3825433025053234,
+        "return_per_drawdown": -0.1627256397311071,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 49,
+        "win_rate": 0.5102040816326531,
+        "avg_win": 0.0603037750069042,
+        "avg_loss": -0.06746022083550957,
+        "profit_factor": 0.851572326246049,
+        "avg_trade": -0.0022745086710127447,
+        "avg_bars_held": 2.020408163265306,
+        "stops": 19
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "ETH/USDT",
+      "family": "breakout",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 443405.14305535064,
+        "total_return": 3.434051430553506,
+        "return_per_year": 0.4507397266324158,
+        "max_drawdown": 0.4386765344493165,
+        "return_per_drawdown": 1.0274990596391087,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 14,
+        "win_rate": 0.6428571428571429,
+        "avg_win": 0.23293799677326021,
+        "avg_loss": -0.03870048845460883,
+        "profit_factor": 6.651492640111431,
+        "avg_trade": 0.13592425204902128,
+        "avg_bars_held": 34.57142857142857,
+        "stops": 0
+      },
+      "stopped_at": null,
+      "neighbors": [
+        {
+          "name": "entry_lookback = 20",
+          "total_return": 3.6063664597097285,
+          "return_per_year": 0.4646238782164047,
+          "trades": 18,
+          "max_drawdown": 0.416416085373228
+        },
+        {
+          "name": "entry_lookback = 100",
+          "total_return": 2.0677283112049363,
+          "return_per_year": 0.3231860743794186,
+          "trades": 10,
+          "max_drawdown": 0.5612408747984455
+        },
+        {
+          "name": "exit_lookback = 10",
+          "total_return": 4.704793774235089,
+          "return_per_year": 0.5450074675593495,
+          "trades": 19,
+          "max_drawdown": 0.32727797113455376
+        },
+        {
+          "name": "exit_lookback = 50",
+          "total_return": 4.3558356369339695,
+          "return_per_year": 0.5208349920015047,
+          "trades": 9,
+          "max_drawdown": 0.5661004502407878
+        }
+      ],
+      "test": {
+        "start_equity": 443405.14305535064,
+        "end_equity": 672344.1816588669,
+        "total_return": 0.5163202145694048,
+        "return_per_year": 0.2499702825943786,
+        "max_drawdown": 0.1418545890973409,
+        "return_per_drawdown": 1.7621585891933924,
+        "bars": 681,
+        "makes_money": true,
+        "trades": 3,
+        "win_rate": 0.6666666666666666,
+        "avg_win": 0.2801547463889451,
+        "avg_loss": -0.06356768983919237,
+        "profit_factor": 9.122368704534393,
+        "avg_trade": 0.16558060097956595,
+        "avg_bars_held": 41.666666666666664,
+        "stops": 0
+      }
+    },
+    {
+      "ticker": "XRP/USDT",
+      "family": "dip_buy",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 115632.0561092458,
+        "total_return": 0.15632056109245784,
+        "return_per_year": 0.036952274045407574,
+        "max_drawdown": 0.31761218256333046,
+        "return_per_drawdown": 0.11634400716993737,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 32,
+        "win_rate": 0.625,
+        "avg_win": 0.054608519360860655,
+        "avg_loss": -0.0692770536124295,
+        "profit_factor": 1.1882876682773529,
+        "avg_trade": 0.008151429495876845,
+        "avg_bars_held": 2.15625,
+        "stops": 10
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "XRP/USDT",
+      "family": "breakout",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 192130.90655505712,
+        "total_return": 0.9213090655505713,
+        "return_per_year": 0.17720142747792123,
+        "max_drawdown": 0.7677358002796261,
+        "return_per_drawdown": 0.23081042646881988,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 19,
+        "win_rate": 0.2631578947368421,
+        "avg_win": 0.6300517754910766,
+        "avg_loss": -0.0899042173121226,
+        "profit_factor": 1.628480876246092,
+        "avg_trade": 0.09955788605714033,
+        "avg_bars_held": 13.31578947368421,
+        "stops": 11
+      },
+      "stopped_at": "neighbors",
+      "neighbors": [
+        {
+          "name": "entry_lookback = 20",
+          "total_return": 0.6688027128673875,
+          "return_per_year": 0.13648365040362398,
+          "trades": 31,
+          "max_drawdown": 0.8017017612506783
+        },
+        {
+          "name": "entry_lookback = 100",
+          "total_return": 0.7431569393857835,
+          "return_per_year": 0.14892803245869812,
+          "trades": 14,
+          "max_drawdown": 0.8107242317462169
+        },
+        {
+          "name": "exit_lookback = 10",
+          "total_return": 1.9192829554560897,
+          "return_per_year": 0.306891194636991,
+          "trades": 20,
+          "max_drawdown": 0.7109700299005489
+        },
+        {
+          "name": "exit_lookback = 50",
+          "total_return": -0.004349311874852768,
+          "return_per_year": -0.0010883608581711002,
+          "trades": 18,
+          "max_drawdown": 0.872855639079446
+        }
+      ]
+    },
+    {
+      "ticker": "SOL/USDT",
+      "family": "dip_buy",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 90080.47776346518,
+        "total_return": -0.09919522236534817,
+        "return_per_year": -0.02576117341861317,
+        "max_drawdown": 0.4272017425058314,
+        "return_per_drawdown": -0.060302126268273644,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 50,
+        "win_rate": 0.54,
+        "avg_win": 0.0633781258020465,
+        "avg_loss": -0.07251216030832612,
+        "profit_factor": 0.9473659772766435,
+        "avg_trade": 0.0008685941912750961,
+        "avg_bars_held": 1.98,
+        "stops": 20
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "SOL/USDT",
+      "family": "breakout",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 2084837.3450892414,
+        "total_return": 19.848373450892414,
+        "return_per_year": 1.1357102428389667,
+        "max_drawdown": 0.4828795451174134,
+        "return_per_drawdown": 2.3519535137128575,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 12,
+        "win_rate": 0.5,
+        "avg_win": 1.02718726053856,
+        "avg_loss": -0.08609787517193945,
+        "profit_factor": 4.105545548309574,
+        "avg_trade": 0.4705446926833103,
+        "avg_bars_held": 29.5,
+        "stops": 5
+      },
+      "stopped_at": "locked_test",
+      "neighbors": [
+        {
+          "name": "entry_lookback = 20",
+          "total_return": 35.228240500101016,
+          "return_per_year": 1.4518564125514626,
+          "trades": 17,
+          "max_drawdown": 0.5981277304806579
+        },
+        {
+          "name": "entry_lookback = 100",
+          "total_return": 9.99067498594047,
+          "return_per_year": 0.8200275236073238,
+          "trades": 9,
+          "max_drawdown": 0.48501488629168765
+        },
+        {
+          "name": "exit_lookback = 10",
+          "total_return": 29.47287988722002,
+          "return_per_year": 1.348142527119728,
+          "trades": 16,
+          "max_drawdown": 0.3432884689902657
+        },
+        {
+          "name": "exit_lookback = 50",
+          "total_return": 28.038115374826393,
+          "return_per_year": 1.320020218991036,
+          "trades": 7,
+          "max_drawdown": 0.5616771173874983
+        }
+      ],
+      "test": {
+        "start_equity": 2084837.3450892414,
+        "end_equity": 1430579.8582862285,
+        "total_return": -0.3138170410963199,
+        "return_per_year": -0.18278628919708118,
+        "max_drawdown": 0.3877617913235634,
+        "return_per_drawdown": -0.4713880874471132,
+        "bars": 681,
+        "makes_money": false,
+        "trades": 7,
+        "win_rate": 0.14285714285714285,
+        "avg_win": 0.1322910982550649,
+        "avg_loss": -0.07955200662176094,
+        "profit_factor": 0.208371212458321,
+        "avg_trade": -0.04928870592507154,
+        "avg_bars_held": 13.142857142857142,
+        "stops": 4
+      }
+    },
+    {
+      "ticker": "DOT/USDT",
+      "family": "dip_buy",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 35229.91206027703,
+        "total_return": -0.6477008793972296,
+        "return_per_year": -0.2294418463025858,
+        "max_drawdown": 0.6502310656917214,
+        "return_per_drawdown": -0.35286201845570636,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 28,
+        "win_rate": 0.2857142857142857,
+        "avg_win": 0.07728815244379522,
+        "avg_loss": -0.07835293761151245,
+        "profit_factor": 0.3535298882052618,
+        "avg_trade": -0.03388405473856739,
+        "avg_bars_held": 1.5714285714285714,
+        "stops": 19
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "DOT/USDT",
+      "family": "breakout",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 48973.942762903,
+        "total_return": -0.5102605723709699,
+        "return_per_year": -0.16334902949314445,
+        "max_drawdown": 0.7454768767493508,
+        "return_per_drawdown": -0.21912018278209686,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 17,
+        "win_rate": 0.17647058823529413,
+        "avg_win": 0.23286314236866837,
+        "avg_loss": -0.08959030597643174,
+        "profit_factor": 0.3142391668894666,
+        "avg_trade": -0.03268675626847289,
+        "avg_bars_held": 13.0,
+        "stops": 10
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "XLM/USDT",
+      "family": "dip_buy",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 100410.2081039242,
+        "total_return": 0.004102081039242034,
+        "return_per_year": 0.0010232452747283016,
+        "max_drawdown": 0.28155272593412556,
+        "return_per_drawdown": 0.003634293617060233,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 31,
+        "win_rate": 0.5161290322580645,
+        "avg_win": 0.07460335354780066,
+        "avg_loss": -0.07155324024814368,
+        "profit_factor": 1.003269171287564,
+        "avg_trade": 0.0038824210658921087,
+        "avg_bars_held": 2.064516129032258,
+        "stops": 12
+      },
+      "stopped_at": "profit_factor"
+    },
+    {
+      "ticker": "XLM/USDT",
+      "family": "breakout",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 161709.12367192935,
+        "total_return": 0.6170912367192936,
+        "return_per_year": 0.12758142542347461,
+        "max_drawdown": 0.7457044366511985,
+        "return_per_drawdown": 0.17108846233558153,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 15,
+        "win_rate": 0.13333333333333333,
+        "avg_win": 1.5943015998733798,
+        "avg_loss": -0.08428101919982962,
+        "profit_factor": 1.8690696550156116,
+        "avg_trade": 0.1395299966765983,
+        "avg_bars_held": 12.0,
+        "stops": 9
+      },
+      "stopped_at": "locked_test",
+      "neighbors": [
+        {
+          "name": "entry_lookback = 20",
+          "total_return": 1.8729324318945113,
+          "return_per_year": 0.301676086428319,
+          "trades": 18,
+          "max_drawdown": 0.6810300922994934
+        },
+        {
+          "name": "entry_lookback = 100",
+          "total_return": 0.45020662931353983,
+          "return_per_year": 0.09731129189820309,
+          "trades": 11,
+          "max_drawdown": 0.7276844098690158
+        },
+        {
+          "name": "exit_lookback = 10",
+          "total_return": 0.8491009521928752,
+          "return_per_year": 0.16598905672033792,
+          "trades": 17,
+          "max_drawdown": 0.706368362543533
+        },
+        {
+          "name": "exit_lookback = 50",
+          "total_return": 0.195797659112543,
+          "return_per_year": 0.04568562126349973,
+          "trades": 13,
+          "max_drawdown": 0.7579502270993477
+        }
+      ],
+      "test": {
+        "start_equity": 161709.12367192935,
+        "end_equity": 131289.1826923346,
+        "total_return": -0.18811518044776376,
+        "return_per_year": -0.10568372105232704,
+        "max_drawdown": 0.38074283748936827,
+        "return_per_drawdown": -0.2775724469282449,
+        "bars": 681,
+        "makes_money": false,
+        "trades": 4,
+        "win_rate": 0.25,
+        "avg_win": 0.05838518484596178,
+        "avg_loss": -0.08425546716417916,
+        "profit_factor": 0.2278642422323297,
+        "avg_trade": -0.048595304161643926,
+        "avg_bars_held": 12.5,
+        "stops": 2
+      }
+    },
+    {
+      "ticker": "LINK/USDT",
+      "family": "dip_buy",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 61895.350176143605,
+        "total_return": -0.38104649823856396,
+        "return_per_year": -0.11294579971522223,
+        "max_drawdown": 0.4332450650123176,
+        "return_per_drawdown": -0.26069725620997225,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 22,
+        "win_rate": 0.36363636363636365,
+        "avg_win": 0.07279976960211804,
+        "avg_loss": -0.0708260440152943,
+        "profit_factor": 0.5730744010807381,
+        "avg_trade": -0.018598475427144358,
+        "avg_bars_held": 1.6363636363636365,
+        "stops": 12
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "LINK/USDT",
+      "family": "breakout",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 70860.32217568955,
+        "total_return": -0.2913967782431045,
+        "return_per_year": -0.08245709990622752,
+        "max_drawdown": 0.8070073067196323,
+        "return_per_drawdown": -0.10217639818083392,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 23,
+        "win_rate": 0.17391304347826086,
+        "avg_win": 0.453246990418447,
+        "avg_loss": -0.08807091754243043,
+        "profit_factor": 0.7445957937564469,
+        "avg_trade": 0.006071327320330873,
+        "avg_bars_held": 12.608695652173912,
+        "stops": 14
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "ADA/USDT",
+      "family": "dip_buy",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 41627.716958624515,
+        "total_return": -0.5837228304137548,
+        "return_per_year": -0.19663893854630154,
+        "max_drawdown": 0.6834082909104799,
+        "return_per_drawdown": -0.287732737752313,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 41,
+        "win_rate": 0.43902439024390244,
+        "avg_win": 0.05982551343561455,
+        "avg_loss": -0.0790606479875032,
+        "profit_factor": 0.6166401721752565,
+        "avg_trade": -0.01808623565540273,
+        "avg_bars_held": 1.9268292682926829,
+        "stops": 22
+      },
+      "stopped_at": "profitable"
+    },
+    {
+      "ticker": "ADA/USDT",
+      "family": "breakout",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 1810504.1562424088,
+        "total_return": 17.105041562424088,
+        "return_per_year": 1.0617435867324136,
+        "max_drawdown": 0.45087859402611447,
+        "return_per_drawdown": 2.3548325442811295,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 12,
+        "win_rate": 0.3333333333333333,
+        "avg_win": 1.6970970014322404,
+        "avg_loss": -0.07745683706525383,
+        "profit_factor": 6.237311902987657,
+        "avg_trade": 0.5140611091005777,
+        "avg_bars_held": 24.166666666666668,
+        "stops": 4
+      },
+      "stopped_at": "locked_test",
+      "neighbors": [
+        {
+          "name": "entry_lookback = 20",
+          "total_return": 16.564507897011236,
+          "return_per_year": 1.0461902924542117,
+          "trades": 17,
+          "max_drawdown": 0.5437636828304115
+        },
+        {
+          "name": "entry_lookback = 100",
+          "total_return": 7.635417142972628,
+          "return_per_year": 0.7136045933124167,
+          "trades": 11,
+          "max_drawdown": 0.5885274028920003
+        },
+        {
+          "name": "exit_lookback = 10",
+          "total_return": 20.664578102465565,
+          "return_per_year": 1.1562990481642421,
+          "trades": 13,
+          "max_drawdown": 0.45015403996908177
+        },
+        {
+          "name": "exit_lookback = 50",
+          "total_return": 19.967049175845737,
+          "return_per_year": 1.138740988632509,
+          "trades": 7,
+          "max_drawdown": 0.5222538608236837
+        }
+      ],
+      "test": {
+        "start_equity": 1810504.1562424088,
+        "end_equity": 1106108.196501644,
+        "total_return": -0.38906066982066234,
+        "return_per_year": -0.2321082508636524,
+        "max_drawdown": 0.3890606698206619,
+        "return_per_drawdown": -0.5965862624218558,
+        "bars": 681,
+        "makes_money": false,
+        "trades": 6,
+        "win_rate": 0.0,
+        "avg_win": null,
+        "avg_loss": -0.07849889303897044,
+        "profit_factor": 0.0,
+        "avg_trade": -0.07849889303897044,
+        "avg_bars_held": 10.166666666666666,
+        "stops": 3
+      }
+    },
+    {
+      "ticker": "LTC/USDT",
+      "family": "dip_buy",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 53274.93360963296,
+        "total_return": -0.4672506639036704,
+        "return_per_year": -0.14556795982854287,
+        "max_drawdown": 0.5803400053808216,
+        "return_per_drawdown": -0.25083219919161104,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 39,
+        "win_rate": 0.48717948717948717,
+        "avg_win": 0.04820609170918264,
+        "avg_loss": -0.07487282171901706,
+        "profit_factor": 0.5536247474584227,
+        "avg_trade": -0.014911299792458227,
+        "avg_bars_held": 1.794871794871795,
+        "stops": 18
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "LTC/USDT",
+      "family": "breakout",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 38215.910907659076,
+        "total_return": -0.6178408909234092,
+        "return_per_year": -0.21361985702496222,
+        "max_drawdown": 0.7545150833728189,
+        "return_per_drawdown": -0.28312204982045264,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 18,
+        "win_rate": 0.2222222222222222,
+        "avg_win": 0.09822327060007002,
+        "avg_loss": -0.09029479784812712,
+        "profit_factor": 0.19208085052704094,
+        "avg_trade": -0.048401893748527755,
+        "avg_bars_held": 11.5,
+        "stops": 11
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "AVAX/USDT",
+      "family": "dip_buy",
+      "fits": false,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 87219.05990506812,
+        "total_return": -0.1278094009493188,
+        "return_per_year": -0.03358644528270238,
+        "max_drawdown": 0.42809049933862037,
+        "return_per_drawdown": -0.07845641361953105,
+        "bars": 1461,
+        "makes_money": false,
+        "trades": 40,
+        "win_rate": 0.475,
+        "avg_win": 0.08938301169033633,
+        "avg_loss": -0.07821412196048629,
+        "profit_factor": 0.9220064013179954,
+        "avg_trade": 0.0013945165236544544,
+        "avg_bars_held": 1.7,
+        "stops": 20
+      },
+      "stopped_at": "fits"
+    },
+    {
+      "ticker": "AVAX/USDT",
+      "family": "breakout",
+      "fits": true,
+      "train": {
+        "start_equity": 100000.0,
+        "end_equity": 254168.5471738388,
+        "total_return": 1.541685471738388,
+        "return_per_year": 0.26244111151338334,
+        "max_drawdown": 0.630060388703697,
+        "return_per_drawdown": 0.41653326604666685,
+        "bars": 1461,
+        "makes_money": true,
+        "trades": 16,
+        "win_rate": 0.3125,
+        "avg_win": 0.5888202221860682,
+        "avg_loss": -0.09090852751125235,
+        "profit_factor": 2.4071271262446663,
+        "avg_trade": 0.12150670676916034,
+        "avg_bars_held": 13.0625,
+        "stops": 9
+      },
+      "stopped_at": "locked_test",
+      "neighbors": [
+        {
+          "name": "entry_lookback = 20",
+          "total_return": 2.0064266089616734,
+          "return_per_year": 0.31653027220366825,
+          "trades": 19,
+          "max_drawdown": 0.6934025448769484
+        },
+        {
+          "name": "entry_lookback = 100",
+          "total_return": 0.9303346164774482,
+          "return_per_year": 0.17858056034415815,
+          "trades": 11,
+          "max_drawdown": 0.6123625229031914
+        },
+        {
+          "name": "exit_lookback = 10",
+          "total_return": 2.4913716884988486,
+          "return_per_year": 0.36664622582694695,
+          "trades": 16,
+          "max_drawdown": 0.5653089495108328
+        },
+        {
+          "name": "exit_lookback = 50",
+          "total_return": 3.4884046345398625,
+          "return_per_year": 0.4551622422601955,
+          "trades": 8,
+          "max_drawdown": 0.672490570943087
+        }
+      ],
+      "test": {
+        "start_equity": 254168.5471738388,
+        "end_equity": 235041.25071222935,
+        "total_return": -0.07525438011229346,
+        "return_per_year": -0.04106594548291065,
+        "max_drawdown": 0.27625582426868894,
+        "return_per_drawdown": -0.14865187219716147,
+        "bars": 681,
+        "makes_money": false,
+        "trades": 6,
+        "win_rate": 0.16666666666666666,
+        "avg_win": 0.22584788846903936,
+        "avg_loss": -0.05413898490844404,
+        "profit_factor": 0.6936242845550565,
+        "avg_trade": -0.007474506012196809,
+        "avg_bars_held": 10.333333333333334,
+        "stops": 1
+      }
+    }
+  ],
+  "passed": [
+    {
+      "ticker": "ETH/USDT",
+      "family": "breakout"
+    }
+  ],
+  "locked_test": {
+    "run": true,
+    "runs": 1,
+    "forced": false,
+    "note": "the locked test is only read for candidates that passed every earlier gate"
+  }
+}

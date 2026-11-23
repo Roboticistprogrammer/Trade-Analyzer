@@ -207,6 +207,87 @@ def backtest(bars, signal, *, cost: float, start_money: float, bars_per_year: in
     return _run_holdings(bars, sig, cost, start_money, bars_per_year, cash_ticker, first_want)
 
 
+# ---------------------------------------------------------- trade sleeves ----
+TRADE_COLS = ["ticker", "entry_date", "exit_date", "entry_price", "exit_price", "reason",
+              "bars_held", "spent", "proceeds", "pnl", "ret"]
+
+
+def _run_trades(df, codes, cost, start_money, bars_per_year, max_hold, stop_pct, first_pending=False,
+                ticker="asset") -> Result:
+    """One trade at a time, fully invested when in a trade, flat (earning nothing) otherwise.
+
+    - entry code "E" at a close while flat -> buy at the next open
+    - exit code "X" at a close, or the `max_hold`-th close in the trade (the entry day's close is #1)
+      -> sell at the next open
+    - stop: `stop_pct` below the entry price, held at the broker, counts from the ENTRY DAY. If the
+      bar's low touches it the sale is at the stop price (at the open if the bar gaps below it).
+    - a trade still open on the last bar is in the equity but not in the trade list
+    """
+    o, l, c = df["open"].to_numpy(), df["low"].to_numpy(), df["close"].to_numpy()
+    code = codes.to_numpy(dtype=object)
+    n = len(df)
+    cash, units, spent, fees = float(start_money), 0.0, 0.0, 0.0
+    in_pos, entry_i, stop, ncl = False, 0, 0.0, 0
+    pend_buy, pend_sell = bool(first_pending), None
+    equity, in_mkt, trades = np.empty(n), np.zeros(n, dtype=bool), []
+
+    def sell(i, price, reason):
+        nonlocal cash, units, fees, in_pos
+        gross = units * price
+        fee = gross * cost
+        cash, fees, units, in_pos = gross - fee, fees + fee, 0.0, False
+        trades.append(dict(ticker=ticker, entry_date=df.index[entry_i], exit_date=df.index[i],
+                           entry_price=o[entry_i], exit_price=price, reason=reason, bars_held=i - entry_i,
+                           spent=spent, proceeds=cash, pnl=cash - spent, ret=cash / spent - 1))
+
+    for i in range(n):
+        if in_pos and pend_sell:
+            sell(i, o[i], pend_sell)
+        pend_sell = None
+        if pend_buy and not in_pos:
+            fee = cash * cost
+            spent, units, fees, cash = cash, (cash - fee) / o[i], fees + fee, 0.0
+            entry_i, stop, ncl, in_pos = i, o[i] * (1 - stop_pct), 0, True
+        pend_buy = False
+        if in_pos:
+            if i > entry_i and o[i] <= stop:
+                sell(i, o[i], "stop")
+            elif l[i] <= stop:
+                sell(i, stop, "stop")
+        if in_pos:
+            ncl += 1
+            equity[i], in_mkt[i] = cash + units * c[i], True
+            if "X" in code[i]:
+                pend_sell = "rule"
+            elif max_hold and ncl >= max_hold:
+                pend_sell = "time"
+        else:
+            equity[i] = cash
+            if "E" in code[i] and i < n - 1:
+                pend_buy = True
+    eq = pd.Series(equity, index=df.index, name="equity")
+    t = pd.DataFrame(trades, columns=TRADE_COLS)
+    return Result(eq, t, _report(eq, t, start_money, bars_per_year, fees, in_mkt))
+
+
+def backtest_trades(bars: pd.DataFrame, signal, *, cost: float, start_money: float, bars_per_year: int,
+                    stop_pct: float, max_hold: int | None = None, guard: bool = True, label: str = "",
+                    trade_from=None, ticker: str = "asset") -> Result:
+    """Run a sleeve signal (codes "E"/"X"/"EX"/"") with the trade rules of `_run_trades`.
+
+    trade_from: the signal is worked out on all the bars given, trading starts at the first bar on or
+    after this date (a flagged entry on the close just before it is honoured)."""
+    if guard:
+        lookahead_guard(signal, bars, label=label)
+    codes = signal(bars)
+    first_pending = False
+    if trade_from is not None:
+        pos = int(codes.index.searchsorted(pd.Timestamp(trade_from)))
+        first_pending = pos > 0 and "E" in codes.iloc[pos - 1]
+        bars, codes = bars.iloc[pos:], codes.iloc[pos:]
+    return _run_trades(bars, codes, cost, start_money, bars_per_year, max_hold, stop_pct, first_pending, ticker)
+
+
 # ------------------------------------------------------------- fake data ----
 def fake_bars(seed: int, n: int = 1500) -> tuple[pd.DataFrame, pd.Series]:
     """1,500 days of fake bars plus random flags. Draw order matters: open moves, close moves, flags."""
