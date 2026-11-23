@@ -1,0 +1,12 @@
+# Display groups for the dashboard and the study report (no effect on any rule).
+"BTC/USDT": Majors
+"ETH/USDT": Majors
+"SOL/USDT": Smart-contract platforms
+"ADA/USDT": Smart-contract platforms
+"AVAX/USDT": Smart-contract platforms
+"DOT/USDT": Smart-contract platforms
+"XRP/USDT": Payments
+"XLM/USDT": Payments
+"LTC/USDT": Payments
+"LINK/USDT": Oracles and infrastructure
+"USDT": Cash

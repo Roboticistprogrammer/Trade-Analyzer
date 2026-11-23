@@ -1,0 +1,18 @@
+# Settings for src/labels.py. The quarterly re-pick reuses the same code with
+# different values here (or by passing a different window / params in code).
+keeps_going:
+  lookback: 50        # highest close of the last N days, counting that day
+  spacing: 20         # skip an event fewer than N days after the last kept one
+  horizon: 20         # forward return length in days
+  min_events: 6
+snaps_back:
+  rsi_below: 10       # RSI(2) below this
+  spacing: 5
+  horizon: 5
+  min_events: 12
+holds_up:
+  max_correlation: 0.5   # daily correlation with the market ticker must be below this
+line_length: 200
+rsi_period: 2
+vol_window: 20
+wild_lookback: 365

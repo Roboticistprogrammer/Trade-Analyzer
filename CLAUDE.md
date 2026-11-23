@@ -3,7 +3,7 @@
 ## My settings
 These are the lines to change for a different market. Every prompt reads them from here.
 - Bar size: daily. A "day" in these rules means one bar, so with hourly bars the 200-day line is the 200-bar line. Daily bars open and close at 00:00 UTC (crypto trades 24/7, so there are no weekends or holidays to skip).
-- Data: from 2020-09-01 through 2026-11-12, from Binance spot through the ccxt library (public endpoints, no API key needed). Crypto has no splits or dividends, so no adjustment is needed. The end date is the last fully closed daily bar; drop the still-forming bar. (Yahoo Finance only quotes -USD pairs, not USDT, which is why Binance is the source.)
+- Data: from 2020-01-01 through 2026-11-12, from Binance spot through the ccxt library (public endpoints, no API key needed). Crypto has no splits or dividends, so no adjustment is needed. The end date is the last fully closed daily bar; drop the still-forming bar. (Yahoo Finance only quotes -USD pairs, not USDT, which is why Binance is the source.)
 - Training: 2021-01-01 to 2024-12-31. Locked test: 2025-01-01 to 2026-11-12.
 - Study tickers: BTC/USDT ETH/USDT XRP/USDT SOL/USDT DOT/USDT XLM/USDT LINK/USDT ADA/USDT LTC/USDT AVAX/USDT.
 - Market ticker: BTC/USDT. Its uptrend and downtrend days stand for the whole market.
@@ -38,4 +38,4 @@ These are the lines to change for a different market. Every prompt reads them fr
 - Scheduled reviews can fix code. They never change rules.
 - Every idea that gets tested is counted, including the ones that fail.
 
-<!-- PROVISIONAL: the ticker list beyond XRP/DOT/XLM/ETH/SOL/LINK, the dates, the engine candidates, the cost, the starting money, bars per year (365) and the wild-day lookback (365) are placeholders chosen when the project was set up. Confirm or change them here; nothing else should hardcode them. -->
+<!-- PROVISIONAL (data start moved to 2020-01-01 so the 200-day line is ready by the training start): the ticker list beyond XRP/DOT/XLM/ETH/SOL/LINK, the dates, the engine candidates, the cost, the starting money, bars per year (365) and the wild-day lookback (365) are placeholders chosen when the project was set up. Confirm or change them here; nothing else should hardcode them. -->
