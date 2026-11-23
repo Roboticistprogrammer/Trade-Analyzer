@@ -100,28 +100,41 @@ def profit_factor(trade_returns: pd.Series) -> float:
 # --------------------------------------------------------------------------
 # The trend switch (the core). Used by the backtest and, later, the bot.
 # --------------------------------------------------------------------------
-def trend_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, line_length: int = 200) -> pd.Series:
-    """At each close: hold the engine if it closes above its line, otherwise hold the safe asset.
+def trend_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, line_length: int = 200,
+                 kind: str = "sma", fast: int = 50) -> pd.Series:
+    """At each close: hold the engine if it is "above its line", otherwise hold the safe asset.
 
+    kind="sma"   : close above its `line_length`-day simple average (the core).
+    kind="ema"   : close above its `line_length`-day exponential average (a neighbor).
+    kind="cross" : the `fast`-day average above the `line_length`-day average (a neighbor).
     Returns the ticker to hold after each close; the backtest trades it at the next open.
     While the line is not ready the engine is not above it, so the safe asset is held.
     """
     close = bars[engine]["close"]
-    above = close > sma(close, line_length)
+    if kind == "sma":
+        above = close > sma(close, line_length)
+    elif kind == "ema":
+        above = close > close.ewm(span=line_length, adjust=False, min_periods=line_length).mean()
+    elif kind == "cross":
+        above = sma(close, fast) > sma(close, line_length)
+    else:
+        raise ValueError(f"unknown trend kind {kind!r}")
     return pd.Series(np.where(above, engine, safe), index=close.index, dtype=object)
 
 
-def core_signal(engine: str, safe: str, line_length: int = 200):
+def core_signal(engine: str, safe: str, line_length: int = 200, kind: str = "sma", fast: int = 50):
     """A signal(bars) function for src/backtest.py. engine, safe and line_length are settings."""
     def signal(bars):
-        return trend_switch(bars, engine, safe, line_length)
+        return trend_switch(bars, engine, safe, line_length, kind, fast)
     return signal
 
 
 def load_core(path=None) -> dict:
-    """Read the core (engine, safe asset, line length) from config/system.yaml."""
+    """Read the core (engine, safe asset, line_days) from config/system.yaml."""
     import yaml
     from src.settings import ROOT
     cfg = yaml.safe_load((path or ROOT / "config" / "system.yaml").read_text())
     core = cfg["core"] if "core" in cfg else cfg
-    return {"engine": core["engine"], "safe": core["safe"], "line_length": int(core["line_length"])}
+    return {"engine": core["engine"], "safe": core["safe"],
+            "line_length": int(core.get("line_days", core.get("line_length")))}
+

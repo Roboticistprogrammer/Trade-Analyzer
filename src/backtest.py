@@ -44,6 +44,7 @@ class Result:
     equity: pd.Series
     trades: pd.DataFrame
     report: dict
+    held: pd.Series | None = None    # what was held during each bar (holding signals only)
 
 
 # ---------------------------------------------------------------- guard ----
@@ -147,7 +148,7 @@ def _run_flags(df, flags, cost, start_money, bars_per_year) -> Result:
     return Result(eq, t, _report(eq, t, start_money, bars_per_year, fees, held))
 
 
-def _run_holdings(bars, target, cost, start_money, bars_per_year, cash_ticker) -> Result:
+def _run_holdings(bars, target, cost, start_money, bars_per_year, cash_ticker, first_want=None) -> Result:
     names = [k for k in bars]
     idx = bars[names[0]].index
     for k in names[1:]:
@@ -157,9 +158,9 @@ def _run_holdings(bars, target, cost, start_money, bars_per_year, cash_ticker) -
     tgt = target.reindex(idx).to_numpy(dtype=object)
     n = len(idx)
     held, cash, units, spent, entry_i, fees = cash_ticker, float(start_money), 0.0, 0.0, 0, 0.0
-    equity, in_mkt, trades = np.empty(n), np.zeros(n, dtype=bool), []
+    equity, in_mkt, trades, held_arr = np.empty(n), np.zeros(n, dtype=bool), [], np.empty(n, dtype=object)
     for i in range(n):
-        want = tgt[i - 1] if i > 0 else cash_ticker
+        want = tgt[i - 1] if i > 0 else (cash_ticker if first_want is None else first_want)
         if want is None or (isinstance(want, float) and np.isnan(want)):
             want = cash_ticker
         if want != held:
@@ -176,20 +177,34 @@ def _run_holdings(bars, target, cost, start_money, bars_per_year, cash_ticker) -
             held = want
         equity[i] = cash + (units * c[held][i] if held != cash_ticker else 0.0)
         in_mkt[i] = held != cash_ticker
+        held_arr[i] = held
     eq = pd.Series(equity, index=idx, name="equity")
     t = pd.DataFrame(trades)
-    return Result(eq, t, _report(eq, t, start_money, bars_per_year, fees, in_mkt))
+    return Result(eq, t, _report(eq, t, start_money, bars_per_year, fees, in_mkt), pd.Series(held_arr, index=idx, name="held"))
 
 
 def backtest(bars, signal, *, cost: float, start_money: float, bars_per_year: int,
-             cash_ticker: str | None = None, guard: bool = True, label: str = "") -> Result:
-    """bars: a DataFrame (flag signals) or {ticker: DataFrame} (holding signals)."""
+             cash_ticker: str | None = None, guard: bool = True, label: str = "",
+             trade_from=None) -> Result:
+    """bars: a DataFrame (flag signals) or {ticker: DataFrame} (holding signals).
+
+    trade_from (holding signals only): the signal is worked out on ALL the bars given (so a 200-day
+    line is ready on day one), but trading and equity start at the first bar on or after this date.
+    The first position is whatever the signal said at the close just before it.
+    """
     if guard:
         lookahead_guard(signal, bars, label=label)
     sig = signal(bars)
     if sig.dtype == bool:
         return _run_flags(bars, sig, cost, start_money, bars_per_year)
-    return _run_holdings(bars, sig, cost, start_money, bars_per_year, cash_ticker)
+    first_want = None
+    if trade_from is not None:
+        pos = int(sig.index.searchsorted(pd.Timestamp(trade_from)))
+        first_want = sig.iloc[pos - 1] if pos > 0 else None
+        d0 = sig.index[pos]
+        bars = {k: v.loc[d0:] for k, v in bars.items()}
+        sig = sig.loc[d0:]
+    return _run_holdings(bars, sig, cost, start_money, bars_per_year, cash_ticker, first_want)
 
 
 # ------------------------------------------------------------- fake data ----

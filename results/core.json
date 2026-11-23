@@ -1,0 +1,520 @@
+{
+  "window": {
+    "train": [
+      "2021-01-01",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-01",
+      "2026-11-12"
+    ]
+  },
+  "cost_per_side": 0.001,
+  "steps": {
+    "4_neighbors": true,
+    "5_locked_test": false,
+    "6_cost_check_makes_money_both": false
+  },
+  "engine_candidates": [
+    {
+      "ticker": "BTC/USDT",
+      "trend_gap": 0.367282
+    },
+    {
+      "ticker": "ETH/USDT",
+      "trend_gap": 1.22322
+    }
+  ],
+  "engine": "ETH/USDT",
+  "safe_candidates": [],
+  "safe": "USDT",
+  "safe_is_cash": true,
+  "train": {
+    "start_equity": 100000.0,
+    "end_equity": 774665.1840005602,
+    "total_return": 6.746651840005602,
+    "return_per_year": 0.6677324075580753,
+    "max_drawdown": 0.5769711130218587,
+    "return_per_drawdown": 1.1573064794541597,
+    "bars": 1461,
+    "makes_money": true,
+    "switches": 18,
+    "switches_per_year": 4.496919917864476,
+    "share_of_time": {
+      "ETH/USDT": 0.6180698151950719,
+      "USDT": 0.38193018480492813
+    },
+    "switch_list": [
+      {
+        "date": "2021-06-26",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2021-06-28",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2021-07-14",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2021-07-24",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2022-01-08",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2022-04-04",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2022-04-06",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2023-01-13",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2023-08-18",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2023-10-25",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2023-10-28",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2023-10-30",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2024-07-05",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2024-07-13",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2024-07-26",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2024-07-27",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2024-08-02",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2024-11-09",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      }
+    ],
+    "trades": 9,
+    "profit_factor": 16.937517646743167,
+    "fees_paid": 8310.91316016823
+  },
+  "neighbors": [
+    {
+      "name": "100-day line",
+      "kind": "sma",
+      "line_length": 100,
+      "start_equity": 100000.0,
+      "end_equity": 254329.13816809686,
+      "total_return": 1.5432913816809686,
+      "return_per_year": 0.262640339460642,
+      "max_drawdown": 0.7452417267980952,
+      "return_per_drawdown": 0.3524230192920987,
+      "bars": 1461,
+      "makes_money": true,
+      "switches": 72
+    },
+    {
+      "name": "150-day line",
+      "kind": "sma",
+      "line_length": 150,
+      "start_equity": 100000.0,
+      "end_equity": 538136.9308364246,
+      "total_return": 4.3813693083642455,
+      "return_per_year": 0.5226431468717458,
+      "max_drawdown": 0.6553055350566543,
+      "return_per_drawdown": 0.7975564357571935,
+      "bars": 1461,
+      "makes_money": true,
+      "switches": 34
+    },
+    {
+      "name": "250-day line",
+      "kind": "sma",
+      "line_length": 250,
+      "start_equity": 100000.0,
+      "end_equity": 745531.2450195543,
+      "total_return": 6.455312450195542,
+      "return_per_year": 0.6518369238249302,
+      "max_drawdown": 0.5720495034084514,
+      "return_per_drawdown": 1.1394764263251347,
+      "bars": 1461,
+      "makes_money": true,
+      "switches": 14
+    },
+    {
+      "name": "200-day EMA",
+      "kind": "ema",
+      "line_length": 200,
+      "start_equity": 100000.0,
+      "end_equity": 617738.5655503662,
+      "total_return": 5.177385655503662,
+      "return_per_year": 0.5760350066303821,
+      "max_drawdown": 0.6195464486715772,
+      "return_per_drawdown": 0.9297688782907372,
+      "bars": 1461,
+      "makes_money": true,
+      "switches": 26
+    },
+    {
+      "name": "50/200 cross",
+      "kind": "cross",
+      "line_length": 200,
+      "fast": 50,
+      "start_equity": 100000.0,
+      "end_equity": 382426.4750312135,
+      "total_return": 2.824264750312135,
+      "return_per_year": 0.3980970022913537,
+      "max_drawdown": 0.5720495034084514,
+      "return_per_drawdown": 0.6959135527945854,
+      "bars": 1461,
+      "makes_money": true,
+      "switches": 8
+    }
+  ],
+  "test": {
+    "start_equity": 774665.1840005602,
+    "end_equity": 711759.8903025489,
+    "total_return": -0.08120320236047396,
+    "return_per_year": -0.04437720295697811,
+    "max_drawdown": 0.4180533077015315,
+    "return_per_drawdown": -0.10615201970525048,
+    "bars": 681,
+    "makes_money": false,
+    "switches": 15,
+    "switches_per_year": 8.039647577092511,
+    "share_of_time": {
+      "USDT": 0.6402349486049926,
+      "ETH/USDT": 0.35976505139500736
+    },
+    "switch_list": [
+      {
+        "date": "2025-02-03",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2025-06-10",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2025-06-13",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2025-07-03",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2025-07-05",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2025-07-06",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2025-11-05",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2025-11-06",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2025-11-07",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2025-11-08",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2025-11-09",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2025-11-10",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2025-11-12",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      },
+      {
+        "date": "2026-08-20",
+        "from_": "USDT",
+        "to": "ETH/USDT"
+      },
+      {
+        "date": "2026-11-09",
+        "from_": "ETH/USDT",
+        "to": "USDT"
+      }
+    ],
+    "profit_factor": 3.9581084878903283
+  },
+  "locked_test": {
+    "run": true,
+    "runs": 1,
+    "forced": false
+  },
+  "cost_check": {
+    "double_cost_per_side": 0.002,
+    "train": {
+      "start_equity": 100000.0,
+      "end_equity": 760063.7953111571,
+      "total_return": 6.600637953111571,
+      "return_per_year": 0.6598230228174262,
+      "max_drawdown": 0.578240198835465,
+      "return_per_drawdown": 1.141088122455449,
+      "bars": 1461,
+      "makes_money": true
+    },
+    "test": {
+      "start_equity": 760063.7953111571,
+      "end_equity": 687931.6880330411,
+      "total_return": -0.09490270122468658,
+      "return_per_year": -0.052040722043531606,
+      "max_drawdown": 0.42327512760811337,
+      "return_per_drawdown": -0.12294774403024498,
+      "bars": 681,
+      "makes_money": false
+    }
+  },
+  "buy_and_hold_for_context": {
+    "train": {
+      "return_per_year": 0.4587159262615581,
+      "max_drawdown": 0.7930253453633335
+    },
+    "test": {
+      "return_per_year": -0.2370043007026953,
+      "max_drawdown": 0.6755345017766714
+    }
+  },
+  "passed": false,
+  "failed_steps": [
+    "5_locked_test"
+  ],
+  "saved_to": null,
+  "switch_list_all": [
+    {
+      "date": "2021-06-26",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2021-06-28",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2021-07-14",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2021-07-24",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2022-01-08",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2022-04-04",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2022-04-06",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2023-01-13",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2023-08-18",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2023-10-25",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2023-10-28",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2023-10-30",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2024-07-05",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2024-07-13",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2024-07-26",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2024-07-27",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2024-08-02",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2024-11-09",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2025-02-03",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2025-06-10",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2025-06-13",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2025-07-03",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2025-07-05",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2025-07-06",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2025-11-05",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2025-11-06",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2025-11-07",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2025-11-08",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2025-11-09",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2025-11-10",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2025-11-12",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    },
+    {
+      "date": "2026-08-20",
+      "from_": "USDT",
+      "to": "ETH/USDT"
+    },
+    {
+      "date": "2026-11-09",
+      "from_": "ETH/USDT",
+      "to": "USDT"
+    }
+  ]
+}

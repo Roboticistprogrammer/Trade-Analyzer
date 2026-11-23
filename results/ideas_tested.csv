@@ -1,0 +1,11 @@
+prompt,idea,passed,date
+P3,engine pick: ETH/USDT (biggest trend gap of 2 candidates),True,2026-11-16
+P3,"safe pick: USDT (cash, no safe candidate qualified)",True,2026-11-16
+P3,"core: ETH/USDT/USDT 200-day line, training",True,2026-11-16
+P3,neighbor: 100-day line,True,2026-11-16
+P3,neighbor: 150-day line,True,2026-11-16
+P3,neighbor: 250-day line,True,2026-11-16
+P3,neighbor: 200-day EMA,True,2026-11-16
+P3,neighbor: 50/200 cross,True,2026-11-16
+P3,locked test: core,False,2026-11-16
+P3,cost check: core at double cost,False,2026-11-16
